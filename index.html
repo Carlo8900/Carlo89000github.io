@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Tareas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Tareas de Fascina</h1>
+    <input type="text" id="taskInput" placeholder="Añadir una nueva tarea...">
+    <input type="date" id="dateInput">
+    <button onclick="addTask()">Agregar</button>
+    <ul id="taskList"></ul>
+
+    <button id="playButton">Reproducir La village</button>
+    <audio id="musicaFondo" src="Martes de Galeria -De La Ghetto con El Roockie.mp3" loop></audio>
+</div>
+
+<script>
+    const audio = document.getElementById('musicaFondo');
+    const playButton = document.getElementById('playButton');
+    const taskList = document.getElementById('taskList');
+    const taskInput = document.getElementById('taskInput');
+    const dateInput = document.getElementById('dateInput');
+
+    let tasks = [];
+
+    playButton.addEventListener('click', () => {
+        if (audio.paused) {
+            audio.play();
+            playButton.textContent = 'Pausar Música';
+        } else {
+            audio.pause();
+            playButton.textContent = 'Reproducir Smallvillage';
+        }
+    });
+
+    function addTask() {
+        const taskText = taskInput.value.trim();
+        const taskDate = dateInput.value;
+
+        if (taskText === "" || taskDate === "") {
+            alert("Por favor, ingresa una tarea y la date.");
+            return;
+        }
+
+        const newTask = {
+            id: Date.now(),
+            text: taskText,
+            date: taskDate
+        };
+
+        tasks.push(newTask);
+        taskInput.value = "";
+        dateInput.value = "";
+        renderTasks();
+    }
+
+    function renderTasks() {
+        taskList.innerHTML = "";
+        tasks.sort((a, b) => new Date(a.date) - new Date(b.date));
+
+        tasks.forEach(task => {
+            const li = document.createElement('li');
+            li.innerHTML = `<span>${task.date}</span> - ${task.text}`;
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.textContent = 'pa la basura';
+            deleteBtn.className = 'delete-btn';
+            
+            deleteBtn.onclick = function() {
+                tasks = tasks.filter(t => t.id !== task.id);
+                renderTasks();
+            };
+
+            li.appendChild(deleteBtn);
+            taskList.appendChild(li);
+        });
+    }
+</script>
+
+</body>
+</html>
